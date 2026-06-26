@@ -5,8 +5,9 @@ const Tree = require('./models/Tree');
 
 const app = express();
 
-mongoose.connect('mongodb://mongodb:27017/TreeShop')
-    .then(() => console.log('Connected to MongoDB Database: TreeShop'))
+const mongoURI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/TreeShop';
+mongoose.connect(mongoURI)
+    .then(() => console.log('Connected to MongoDB Database: ' + mongoURI))
     .catch(err => console.log(err));
 
 app.set('view engine', 'ejs');
@@ -39,6 +40,16 @@ app.post('/add', async (req, res) => {
     } catch (err) {
         console.log(err);
         res.send('Có lỗi xảy ra khi lưu vào database.');
+    }
+});
+
+app.post('/reset', async (req, res) => {
+    try {
+        await Tree.deleteMany({});
+        res.redirect('/');
+    } catch (err) {
+        console.log(err);
+        res.send('Có lỗi xảy ra khi xoá dữ liệu.');
     }
 });
 

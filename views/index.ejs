@@ -33,7 +33,7 @@
 
             <div class="form-actions">
                 <button type="submit" class="btn-add">Add</button>
-                <button type="reset" class="btn-reset">Reset</button>
+                <button type="submit" class="btn-reset" formaction="/reset" formmethod="POST" formnovalidate>Reset</button>
             </div>
         </form>
     </div>
@@ -55,7 +55,11 @@
                 <td><%= index + 1 %></td>
                 <td><%= tree.treename %></td>
                 <td>
-                    <img src="https://images.unsplash.com/photo-1613904985222-0d534430bdbd?q=80&w=50&auto=format&fit=crop" alt="Tree" width="50" height="50" style="object-fit: cover; border-radius: 4px;">
+                    <% if (tree.image && tree.image.trim() !== '') { %>
+                        <img src="<%= tree.image %>" alt="<%= tree.treename %>" width="50" height="50" style="object-fit: cover; border-radius: 4px;">
+                    <% } else { %>
+                        <img src="https://images.unsplash.com/photo-1613904985222-0d534430bdbd?q=80&w=50&auto=format&fit=crop" alt="Default Tree" width="50" height="50" style="object-fit: cover; border-radius: 4px;">
+                    <% } %>
                 </td>
                 <td class="desc-cell"><%= tree.description %></td>
                 <td>
