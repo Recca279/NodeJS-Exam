@@ -1,0 +1,150 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.header, .footer {
+    background-color: #8dae97;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.logo a {
+    font-size: 24px;
+    font-style: italic;
+}
+
+.container {
+    flex: 1;
+    max-width: 1000px;
+    margin: 20px auto;
+    width: 100%;
+}
+
+.top-section {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.image-preview img {
+    width: 250px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.form-section {
+    flex: 1;
+}
+
+.page-title {
+    color: #8dae97;
+    font-style: italic;
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    color: #999;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.form-group input[type="text"], 
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    outline: none;
+}
+
+.image-input-group {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.btn-browser {
+    padding: 10px 20px;
+    background-color: #e5f0ea;
+    border: none;
+    border-radius: 4px;
+    color: #333;
+    cursor: pointer;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.btn-add, .btn-reset {
+    padding: 10px 30px;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn-add { background-color: #8dae97; }
+.btn-reset { background-color: #b06a6c; }
+
+.tree-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tree-table th {
+    background-color: #8dae97;
+    color: white;
+    padding: 10px;
+    text-align: left;
+    font-weight: normal;
+}
+
+.tree-table td {
+    padding: 15px 10px;
+    border-bottom: 1px solid #eee;
+    vertical-align: top;
+}
+
+.desc-cell {
+    width: 50%;
+    color: #555;
+    line-height: 1.4;
+}
+
+.action-icon {
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+.edit-icon { color: #8dae97; }
+.delete-icon { color: #a4bdfc; }
